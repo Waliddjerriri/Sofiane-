@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNTF-GT Asset Management (Multi-Lang Full)</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="login-screen" class="app-screen" style="display: flex;">
+        <div class="lang-selector-container">
+            <select id="language-select" onchange="changeLanguage(this.value)">
+                <option value="ar" selected>العربية</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+        </div>
+
+        <div class="login-header">
+          <div class="logo-sntf" style="text-align: center; margin: 30px 0 20px;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/SNTF_%28logo%29.svg" alt="SNTF" style="width: 180px; height: auto;" />
+</div>
+            <h2 data-i18n="login_welcome">مرحباً بك!</h2>
+            <p data-i18n="login_subtitle">سجل الدخول إلى حسابك</p>
+        </div>
+
+        <div class="login-form-container">
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" data-i18n-placeholder="username_placeholder" placeholder="اسم المستخدم / الرقم" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" data-i18n-placeholder="password_placeholder" placeholder="كلمة المرور" required>
+                </div>
+                <button type="submit" class="login-button" data-i18n="login_btn">دخول</button>
+                <div class="forgot-password-link">
+                    <a href="#" onclick="goToForgotPasswordScreen()" data-i18n="forgot_password_link">نسيت كلمة المرور؟</a>
+                </div>
+                <button type="button" class="register-button" onclick="goToRegisterScreen()" data-i18n="register_new_account">تسجيل حساب جديد</button>
+            </form>
+            <p id="error-message" style="color: red; margin-top: 10px; display: none;"></p>
+        </div>
+    </div>
+    
+    <div id="register-screen" class="app-screen">
+        <div class="register-header">
+            <div style="text-align:center; margin: 15px 0 10px;">
+  <img 
+    src="https://upload.wikimedia.org/wikipedia/commons/0/06/SNTF_%28logo%29.svg" 
+    alt="SNTF" 
+    style="width: 190px; height: auto; max-height: 85px; display: block; margin: 0 auto;"
+  />
+</div>
+            <h2 data-i18n="register_title">إنشاء حساب</h2>
+            <p data-i18n="register_subtitle">سجل كمستخدم جديد</p>
+        </div>
+
+        <div class="register-form-container login-form-container">
+            <form id="register-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <input type="text" id="register-username" data-i18n-placeholder="new_username_placeholder" placeholder="اسم مستخدم جديد" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="register-password" data-i18n-placeholder="password_placeholder" placeholder="كلمة المرور" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-check-lock"></i>
+                    <input type="password" id="register-confirm-password" data-i18n-placeholder="confirm_password_placeholder" placeholder="تأكيد كلمة المرور" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-question-circle"></i>
+                    <select id="security-question" required>
+                        <option value="" disabled selected data-i18n="select_security_question">اختر سؤال أمان</option>
+                        <option value="first_teacher" data-i18n="q_teacher">ما هو اسم معلمك الأول؟</option>
+                        <option value="birth_city_mother" data-i18n="q_city">في أي مدينة ولدت والدتك؟</option>
+                        <option value="first_pet" data-i18n="q_pet">ما هو اسم حيوانك الأليف الأول؟</option>
+                        <option value="first_car" data-i18n="q_car">ما هو موديل سيارة والدك الأولى؟</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="text" id="security-answer" data-i18n-placeholder="security_answer_placeholder" placeholder="إجابة الأمان (بالإنجليزية)" required>
+                </div>
+                
+                <button type="submit" class="register-button" data-i18n="register_btn">تسجيل</button>
+                <div style="text-align:center; margin:25px 0 15px; color:#555; font-size:0.95em;">
+  <span data-i18n="already_have_account">لديك حساب بالفعل؟</span> 
+  <a href="#" 
+     onclick="goToLoginScreenFromRegister()" 
+     style="color:#007bff; font-weight:bold; text-decoration:none;"
+     data-i18n="login_here">
+    دخول هنا
+  </a>
+</div>
+            </form>
+            <p id="register-error-message" style="color: red; margin-top: 10px; display: none;"></p>
+            <p id="register-success-message" style="color: green; margin-top: 10px; display: none;"></p>
+        </div>
+    </div>
+
+    <div id="forgot-password-screen" class="app-screen">
+        <div class="forgot-header">
+            <div class="logo-sntf" style="text-align: center; margin: 20px 0;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/SNTF_%28logo%29.svg" alt="SNTF" style="width: 160px; height: auto;" />
+</div>
+<div style="font-size: 1.4em; font-weight: bold; margin-bottom: 10px;" data-i18n="password_recovery">
+    استعادة كلمة المرور
+</div>
+            <h2 data-i18n="account_verification">التحقق من الحساب</h2>
+            <p id="recovery-prompt" data-i18n="enter_id_recovery">أدخل معرفك لاسترجاع سؤال الأمان.</p>
+        </div>
+
+        <div class="forgot-form-container login-form-container">
+            <form id="forgot-password-form">
+                <div class="input-group" id="recovery-step-1">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="recovery-username" data-i18n-placeholder="username_placeholder" placeholder="اسم المستخدم / الرقم" required>
+                </div>
+
+                <div id="recovery-step-2" style="display: none;">
+                    <div class="input-group">
+                        <label for="recovery-security-answer" style="text-align: inherit; color: #555; display: block; margin-bottom: 5px;" id="security-question-label">Security Question will appear here</label>
+                        <i class="fa-solid fa-key"></i>
+                        <input type="text" id="recovery-security-answer" data-i18n-placeholder="security_answer_placeholder" placeholder="إجابتك (بالإنجليزية)" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="recovery-new-password" data-i18n-placeholder="new_password_placeholder" placeholder="كلمة المرور الجديدة" required>
+                    </div>
+                     <button type="button" class="forgot-button" id="confirm-recovery-btn" onclick="checkSecurityAnswer()" data-i18n="reset_password_btn">إعادة تعيين كلمة المرور</button>
+                </div>
+                
+                <button type="button" class="forgot-button" id="find-user-btn" onclick="findUserAndDisplayQuestion()" data-i18n="find_account_btn">البحث عن الحساب</button>
+                
+            </form>
+            <p id="recovery-message" style="color: red; margin-top: 10px; display: none;"></p>
+            <p style="text-align: center; margin-top: 15px; color: #555;">
+                <span data-i18n="remembered_password">تذكرت كلمة المرور؟</span> <a href="#" onclick="goToLoginScreenFromRegister()" style="color: #007bff; text-decoration: none;" data-i18n="login_here">دخول هنا</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="home-screen" class="app-screen">
+        <div class="home-header-content">
+            <div class="logo-sntf" style="text-align: center; padding: 25px 0;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/SNTF_%28logo%29.svg" alt="SNTF" style="width: 240px; height: auto;" />
+</div>
+            <div class="welcome-message">
+                <h2><span data-i18n="welcome_back">مرحباً</span> <span id="user-display">User</span>!</h2>
+                <p id="current-date-display">Date will appear here</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="reader-container">
+                <div id="camera-back-button" onclick="backFromCamera()">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                <div id="reader"></div>
+            </div>
+            
+            <div class="qr-code-container" id="qr-scan-button" onclick="startCamera()">
+                <i class="fa-solid fa-qrcode qr-code-icon-new"></i>
+            </div>
+        </div>
+        
+        <input type="file" id="qr-upload-input" accept="image/*" style="display: none;">
+
+        <div class="nav-bar">
+            <a href="#" class="nav-item active" id="nav-profile-button">
+                <i class="fa-solid fa-user"></i>
+                <span data-i18n="nav_profile">الملف</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-scan-button" onclick="startCamera()">
+                <i class="fa-solid fa-camera"></i>
+                <span data-i18n="nav_scan">مسح</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-add-asset-button" onclick="goToAddAssetScreen()">
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="nav_add">إضافة</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-upload-button" onclick="triggerImageUpload()">
+                <i class="fa-solid fa-image"></i>
+                <span data-i18n="nav_upload">رفع</span>
+            </a>
+            <a href="#" class="nav-item" id="logout-button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span data-i18n="nav_logout">خروج</span>
+            </a>
+        </div>
+    </div>
+    
+    <div id="asset-detail-screen" class="app-screen">
+        <div class="app-header">
+            <i class="fa-solid fa-arrow-right back-button" onclick="stopCamera(); goToHomeScreen();"></i>
+            <span class="app-header-title" id="asset-detail-title">Asset Details</span>
+            <div style="width: 34px;"></div>
+        </div>
+
+        <div class="asset-content"></div>
+        
+        <div class="nav-bar fixed-nav-bar">
+            <a href="#" class="nav-item" onclick="goToProfileScreen()">
+                <i class="fa-solid fa-user"></i>
+                <span data-i18n="nav_profile">الملف</span>
+            </a>
+            <a href="#" class="nav-item" onclick="startCamera()">
+                <i class="fa-solid fa-camera"></i>
+                <span data-i18n="nav_scan">مسح</span>
+            </a>
+            <a href="#" class="nav-item" onclick="goToAddAssetScreen()">
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="nav_add">إضافة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="triggerImageUpload()">
+                <i class="fa-solid fa-image"></i>
+                <span data-i18n="nav_upload">رفع</span>
+            </a>
+            <a href="#" class="nav-item" onclick="confirmLogout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span data-i18n="nav_logout">خروج</span>
+            </a>
+        </div>
+    </div>
+    
+    <div id="close-work-order-screen" class="app-screen">
+        <div class="app-header">
+            <i class="fa-solid fa-arrow-right back-button" onclick="goToAssetDetailScreen(currentAssetId, ASSET_DATABASE[currentAssetId])"></i>
+            <span class="app-header-title" id="work-order-title">Close Work Order</span>
+            <div style="width: 34px;"></div>
+        </div>
+
+        <form id="work-order-form" class="report-content">
+            <div class="report-section">
+                <h4 data-i18n="work_summary">ملخص العمل</h4>
+                <textarea id="work-summary" data-i18n-placeholder="describe_work" placeholder="وصف العمل المنجز..." required></textarea>
+            </div>
+
+            <div class="report-section">
+                <h4 data-i18n="time_parts">الوقت وقطع الغيار</h4>
+                <div class="time-parts-group">
+                    <label for="hours-spent" data-i18n="hours_spent">الساعات المقضية:</label>
+                    <input type="number" id="hours-spent" data-i18n-placeholder="hours" placeholder="ساعات" step="0.5" required>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <label for="used-parts-textarea" style="display: block; text-align: inherit; color: #555; margin-bottom: 5px;" data-i18n="used_parts">قطع الغيار المستخدمة:</label>
+                    <textarea id="used-parts-textarea" data-i18n-placeholder="parts_example" placeholder="مثال: RAM 4GB x1" required></textarea>
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <h4 data-i18n="final_status">الحالة النهائية</h4>
+                <div class="time-parts-group">
+                    <label for="technician-signature" data-i18n="tech_sign">توقيع التقني:</label>
+                    <input type="text" id="technician-signature" data-i18n-placeholder="sign_name" placeholder="التوقيع (اكتب الاسم)" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-button" data-i18n="submit_report">
+                إكمال وإرسال التقرير
+            </button>
+        </form>
+        
+        <div class="nav-bar fixed-nav-bar">
+            <a href="#" class="nav-item" onclick="goToProfileScreen()">
+                <i class="fa-solid fa-user"></i>
+                <span data-i18n="nav_profile">الملف</span>
+            </a>
+            <a href="#" class="nav-item" onclick="startCamera()">
+                <i class="fa-solid fa-camera"></i>
+                <span data-i18n="nav_scan">مسح</span>
+            </a>
+            <a href="#" class="nav-item" onclick="goToAddAssetScreen()">
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="nav_add">إضافة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="triggerImageUpload()">
+                <i class="fa-solid fa-image"></i>
+                <span data-i18n="nav_upload">رفع</span>
+            </a>
+            <a href="#" class="nav-item" onclick="confirmLogout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span data-i18n="nav_logout">خروج</span>
+            </a>
+        </div>
+    </div>
+    
+    <div id="add-asset-screen" class="app-screen">
+        <div class="app-header">
+            <i class="fa-solid fa-arrow-right back-button" onclick="goToHomeScreen()"></i>
+            <span class="app-header-title" data-i18n="add_new_asset">Add New Asset</span>
+            <div style="width: 34px;"></div>
+        </div>
+
+        <form id="add-asset-form" class="add-asset-content">
+            <div class="asset-card">
+                <h3><i class="fa-solid fa-plus-circle"></i> <span data-i18n="basic_details">Basic Details</span></h3>
+                
+                <div class="input-group">
+                    <label for="new-asset-id" data-i18n="asset_id_label">Asset ID / QR Code:</label>
+                    <input type="text" id="new-asset-id" placeholder="Example: 280222020199" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="new-asset-type" data-i18n="asset_type_label">Asset Type:</label>
+                    <select id="new-asset-type" required onchange="updateAssetDetailsFields()">
+                        <option value="" disabled selected data-i18n="select_asset_type">Select Asset Type</option>
+                        <option value="Personal Computer (PC)" data-i18n="asset_type_pc">Personal Computer (PC)</option>
+                        <option value="Printer (Imprimant)" data-i18n="asset_type_printer">Printer (Imprimant)</option>
+                        <option value="UPS (Onduleur)" data-i18n="asset_type_ups">UPS (Onduleur)</option>
+                        <option value="Other" data-i18n="asset_type_other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="new-asset-brand" data-i18n="brand_label">Brand:</label>
+                    <input type="text" id="new-asset-brand" placeholder="Example: HP, Canon" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="new-asset-model" data-i18n="model_label">Model:</label>
+                    <input type="text" id="new-asset-model" placeholder="Example: V206HOL" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="new-asset-location" data-i18n="location_label">Location:</label>
+                    <input type="text" id="new-asset-location" placeholder="Example: DSC, Chef CM" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="new-asset-purchase-date" data-i18n="purchase_date_label">Purchase Date:</label>
+                    <input type="date" id="new-asset-purchase-date" required>
+                </div>
+                
+            </div>
+            
+            <div class="asset-card" id="asset-specific-details">
+                <h3><i class="fa-solid fa-sliders"></i> <span data-i18n="specific_details">Specific Details</span></h3>
+                <p style="text-align: center; color: #aaa;" data-i18n="select_type_hint">Select an Asset Type above to view specific fields.</p>
+            </div>
+
+            <button type="submit" class="submit-button">
+                <i class="fa-solid fa-save"></i> <span data-i18n="save_new_asset">Save New Asset</span>
+            </button>
+            <p id="add-asset-message" style="color: red; margin-top: 10px; display: none; text-align: center;"></p>
+        </form>
+        
+        <div class="nav-bar fixed-nav-bar">
+            <a href="#" class="nav-item" onclick="goToProfileScreen()">
+                <i class="fa-solid fa-user"></i>
+                <span data-i18n="nav_profile">الملف</span>
+            </a>
+            <a href="#" class="nav-item" onclick="startCamera()">
+                <i class="fa-solid fa-camera"></i>
+                <span data-i18n="nav_scan">مسح</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="goToAddAssetScreen()">
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="nav_add">إضافة</span>
+            </a>
+            <a href="#" class="nav-item" onclick="triggerImageUpload()">
+                <i class="fa-solid fa-image"></i>
+                <span data-i18n="nav_upload">رفع</span>
+            </a>
+            <a href="#" class="nav-item" onclick="confirmLogout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span data-i18n="nav_logout">خروج</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
